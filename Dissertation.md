@@ -5,7 +5,6 @@ This dissertation was conducted in LaTeX as such the directory (tamuthesis) hold
 In general, it is best to follow the installation guide given with either the README OR INSTALL files within the downloaded software. When possible, I downloaded binaries. Additionally, all local software was added to my PATH in *.bashrc*. For more information see installation guide.
 
 The following software was installed globally:  
-* IGV
 * R
 * Python2, Python3
 * Perl
@@ -18,6 +17,7 @@ The following software was installed locally:
 * Trimmomatics
 * BEDtools
 * GeneSeqer
+* IGV
 
 The following packages were installed (ROOT) in R:
 * ballgown
