@@ -1,0 +1,1 @@
+This dissertation was conducted in LaTeX as such the directory (tamuthesis) holds all of the files needed to generated a PDF of my completed dissertation.
