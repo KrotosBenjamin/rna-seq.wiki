@@ -7,6 +7,7 @@ If not already downloaded on your computer, then use you package manager install
     
     sudo yum install R.x86_64 -y
     sudo yum install python2-pip.noarch python34u-pip.noarch -y
+    sudo yum install perl.noarch
 
 I download *pip* instead of *python.noarch* directly as this will give me *python* along with all other dependencies for *pip*. Perl is similarly installed.
 ## Local
