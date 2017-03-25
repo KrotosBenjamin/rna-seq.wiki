@@ -27,15 +27,16 @@ Now that you have a CPU, the motherboard is the next step. It's the second most 
 + SATA ports: The motherboard also determines the number of SATA ports, which dictates how many drives (hard drives, solid state drives, optical drives, etc.) you can have in your computer. And don't get just any type of SATA port. Get 6.0Gb/s because any other transfer speed is archaic. 
 + PCIe
     + Slots: These are places here you will put a graphics card, wireless, etc. It's the safety net if your motherboard doesn't have all of the ports you need (i.e. HDMI, USB, LAN). So don't let the types of ports attached to the motherboard get in the way of your purchase.
-    + Types: You'll see 3.0, 2.0, and regular PCI express slots. Just make sure that the slot type matches your actual PCIe purchase. ([More info](https://www.trentonsystems.com/industry-applications/pci-express-interface))
+    + Types: You'll see 3.0, 2.0, and 1.1 PCI express slots. Just make sure that the slot type matches your actual PCIe purchase. ([More info](https://www.trentonsystems.com/industry-applications/pci-express-interface))
 
 For a bioinformatics, I recommend minimal of 6, 6.0Gb/s SATA ports, 32G with upward expansion to 64G RAM, 2 to 3 PCIe slots. Don't worry about form factor at this point. That effects the type of case and if you're following this wiki, you haven't bought it yet.
 
-## DDR3 RAM
-
 ## The Tower
+The case is the next purchase I would suggest getting. By now, you'll know if you'll want a liquid cooling system, or if fans will do. Furthermore, now that you have a motherboard, you know how big of a case you'll need (microATX vs ATX). In general, you can't go wrong with a mid-tower. You can fit either a microATX or ATX, it has several drive slots, and plenty of room for additional fans. If you're thinking about liquid cooling, you might want to go full-tower for the additional space, but it might not be necessary for some of the newer all-in-one systems. For a good comparison liquid and air cooling, check out this blog [post](http://blog.nzxt.com/2016/09/liquid-cooling-vs-air-cooling-a-cpu/). Overall, the case is where you can really personalize you PC.
 
 ## Power
+
+## DDR RAM
 
 ## Graphics
 
