@@ -107,5 +107,60 @@ For single-end reads use the following (use *TruSeq3-SE.fa*):
          ILLUMINACLIP:$adapter:2:30:10 LEADING:3 TRAILING:3 MINLEN:25
 
 ## Alignment with Hisat2
+After comparing Tophat2 and Hisat2, I found that Hisat2 was significantly faster with similar accuracy. As such, I used Hisat2 for all alignments. Additionally, it has downstream options for both StringTie and Cufflinks.
+
+For paired-end unstranded reads with downstream StringTie:
+
+    #!/bin/bash
+    genome_index_prefix='/path/to/indexes/chr15'
+    output='/path/to/output/directory'
+    reads='/path/to/trimmed/reads'
+
+    mkdir -p $RNA_ALIGN/hg19/unstranded
+    cd $RNA_ALIGN/hg19/unstranded
+
+    for i in {32,55,77};do
+        hisat2 -p 8 -t --dta -x $genome_index_prefix \
+               -1 $reads/ERR3154${i}_pe1_trimmo.fastq.gz -2 $reads/ERR3154${i}_pe2_trimmo.fastq.gz \
+               -q | samtools view -@ 8 -Shb - | samtools sort -@ 8 -o $output/ERR3154${i}.chr15.sorted.bam
+    done
+
+For paired-end stranded reads with downstream StringTie:
+
+    #!/bin/bash
+    genome_index_prefix='/path/to/indexes/chr15'
+    output='/path/to/output/directory'
+    reads='/path/to/trimmed/reads'
+
+    mkdir -p $RNA_ALIGN/hg19/stranded
+    cd $RNA_ALIGN/hg19/stranded
+
+    for i in {#..#};do
+        hisat2 -p 8 -t --dta --rna-strandness RF --rf -x $genome_index_prefix \
+               -1 $reads/filename${i}_pe1_trimmo.fastq.gz -2 $reads/filename${i}_pe2_trimmo.fastq.gz \
+               -q | samtools view -@ 8 -Shb - | samtools sort -@ 8 -o $output/filename${i}.chr15.sorted.bam
+    done
+
+For single-end unstranded reads with downstream StringTie:
+
+    for i in {#..#};do
+        hisat2 -p 8 -t --dta -x $genome_index_prefix -U $reads/filename${i}_trimmo.fastq.gz \ 
+               -q | samtools view -@ 8 -Shb - | samtools sort -@ 8 -o $output/filename${i}.chr15.sorted.bam
+    done
+
+For single-end stranded reads with downstream StringTie:
+
+    for i in {#..#};do
+        hisat2 -p 8 -t --dta --rna-strandness RF -x $genome_index_prefix -U $reads/filename${i}_trimmo.fastq.gz \ 
+               -q | samtools view -@ 8 -Shb - | samtools sort -@ 8 -o $output/filename${i}.chr15.sorted.bam
+    done
+
+Samples were merged for **IGV** viewing:
+
+    samtools merge -@ 8 merged_cortex.sorted.bam ERR315432.chr15.sorted.bam \
+             ERR315455.chr15.sorted.bam ERR315477.chr15.sorted.bam
+    samtools index merged_cortex.sorted.bam
+
+For Cufflinks downstream analysis, replace *--dta* with *--dta-cufflinks*.
 
 ## Assembly with StringTie
