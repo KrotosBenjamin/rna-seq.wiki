@@ -25,7 +25,7 @@ Now that you have a CPU, the motherboard is the next step. It's the second most 
     + Support: This is the maximum amount of RAM the motherboard can handle. For bioinformatics, you will need a minimal of 32G assuming you are not trying *de novo* alignment, which needs significantly more RAM. I use 32G, because this is the minimal requirement for programs like STAR, a key aligner for circRNA detection pipelines.
     + Compatibility: Compatibility with DDR RAM, (see **RAM** below)
 + SATA ports: The motherboard also determines the number of SATA ports, which dictates how many drives (hard drives, solid state drives, optical drives, etc.) you can have in your computer. And don't get just any type of SATA port. Get 6.0Gb/s because any other transfer speed is archaic. 
-+ PCI 
++ PCIe
     + Slots: These are places here you will put a graphics card, wireless, etc. It's the safety net if your motherboard doesn't have all of the ports you need (i.e. HDMI, USB, LAN). So don't let the types of ports attached to the motherboard get in the way of your purchase.
     + Types: You'll see 3.0, 2.0, and regular PCI express slots. Just make sure that the slot type matches your actual PCIe purchase. ([More info](https://www.trentonsystems.com/industry-applications/pci-express-interface))
 
