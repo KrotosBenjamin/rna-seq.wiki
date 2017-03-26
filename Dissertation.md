@@ -164,3 +164,40 @@ Samples were merged for **IGV** viewing:
 For Cufflinks downstream analysis, replace *--dta* with *--dta-cufflinks*.
 
 ## Assembly with StringTie
+First step is *de novo* annotation assembly using reads with average read depth of 150 million, stranded, and brain-specific tissues (n = 6 for mouse, n = 4 for human).
+
+    #!/bin/bash
+    BAM_files='~/rna-seq/alignment/mouse/mm9/stranded'
+    output='~/rna-seq/assemblies/mouse/mm9/stranded'
+
+    mkdir -p $output
+    cd $output
+
+    for i in {78,79,80,81,88,89};do
+        echo "Running sample: SRR5674"$i
+        date
+        stringtie -p 8 -l SRR5674$i \
+                  -o $output/SRR5674${i}/transcripts.chr7.gtf \
+                  $BAM_files/SRR5674${i}.chr7.sorted.bam
+    done
+    
+    ls -1 stranded/SRR5674*/*.chr7.gtf > stranded/mergelist_gtf.txt
+
+Once *de novo* step is complete, *stringtie --merge* can be run to generate the transcriptome for downstream analysis:
+
+    annot='/path/to/annotation/Genes/genes.gtf'
+    output='~/rna-seq/assemblies/mouse/mm9/stranded/annotation'
+    mergeList='~/rna-seq/assemblies/mouse/mm9/stranded/mergelist_gtf.txt
+
+    mkdir -p $output
+    
+    stringtie --merge -p 8 -G $annot -o $output/merged.0.gtf $mergeList
+    stringtie --merge -p 8 -f 0.05 -G $annot -o $output/merged.1.gtf $mergeList
+    stringtie --merge -p 8 -F 5 -G $annot -o $output/merged.2.gtf $mergeList
+    stringtie --merge -p 8 -f 0.05 -F 5 -G $annot -o $output/merged.3.gtf $mergeList
+    stringtie --merge -p 8 -f 0.05 -T 10 -G $annot -o $output/merged.4.gtf $mergeList
+    stringtie --merge -p 8 -f 0.05 -F 5 -T 10 -G $annot -o $output/merged.5.gtf $mergeList
+
+Where *-f* is for isoform fraction (cufflinks uses 0.05 default), *-F* is FPKM, and *-T* is TPKM. The default for stringtie is *-f* 0.01, *-F* 1, and *-T* 1 using version 1.3.3.
+
+The annotation from this can be used for edgeR (featureCounts annotation), for a downstream StringTie analysis with (-eB) for ballgown, or anything that requires an genome annotation file.
